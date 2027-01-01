@@ -12,7 +12,7 @@ The dataset underpins a research project on the tone of PMQs, including whether 
 | `data/diagnostics/<year>.csv` | Every sitting day checked, and why any were excluded |
 | `data/reference/` | How pre-1997 questioners were identified, and names still unresolved |
 | `scripts/` | The code that builds the dataset |
-| `.github/workflows/` | The automated weekly update and the name-resolution run |
+| `.github/workflows/` | The automated weekly update and the name-resolution run. To rebuild historical party labels, run the update manually with a start year of 1997 or earlier. |
 
 ## Columns
 
@@ -43,7 +43,7 @@ The dataset underpins a research project on the tone of PMQs, including whether 
 
 - House of Commons Hansard: Parliamentary copyright, re-used under the [Open Parliament Licence](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
 - Daily debates and member data: [ParlParse / TheyWorkForYou](https://parser.theyworkforyou.com/), mySociety.
-- General election results: [UK Parliament, uk-general-elections](https://github.com/ukparliament/uk-general-elections).
+- General election results: UK Parliament, [uk-general-elections, pinned mirror](https://github.com/uk-gov-mirror/ukparliament.uk-general-elections/blob/88ba8dd43c3fee604734fc36ac4c7c0c6c7877a5/db/data/download.csv).
 - Speaker identification for ambiguous pre-1997 names: [Historic Hansard](https://api.parliament.uk/historic-hansard/).
 
 ## Licence and citation

@@ -48,15 +48,13 @@ from datetime import date as Date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from extract_pmqs import (CACHE, OUT_DIR, PRIME_MINISTERS, STANDIN_DIR,  # noqa: E402
+from extract_pmqs import (CACHE, ELECTIONS_URL, OUT_DIR, PRIME_MINISTERS, STANDIN_DIR,  # noqa: E402
                           fetch, load_people_json)
 import add_gender  # noqa: E402  (for its JSON fetcher)
 
 REF_DIR = Path("data/reference")
 BIRTH_FILE = REF_DIR / "member_birth.csv"
 POSTS_URL = "https://raw.githubusercontent.com/mysociety/parlparse/master/members/ministers-2010.json"
-ELECTIONS_URL = ("https://raw.githubusercontent.com/ukparliament/"
-                 "uk-general-elections/main/db/data/download.csv")
 GE2024_URL = "https://electionresults.parliament.uk/general-elections/6/candidacies.csv"
 BENCH_FROM = "1997-05-01"
 LEADER_ROLE = re.compile(r"^(Acting |Parliamentary |Co-)?Leader(,| of)\b")

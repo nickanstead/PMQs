@@ -32,10 +32,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from extract_pmqs import CACHE, OUT_DIR, PEOPLE_URL, ROW_FIELDS, STANDIN_DIR, fetch, lookup  # noqa: E402
+from extract_pmqs import (CACHE, ELECTIONS_URL, OUT_DIR, PEOPLE_URL, ROW_FIELDS,  # noqa: E402
+                          STANDIN_DIR, fetch, lookup)
 
-ELECTIONS_URL = ("https://raw.githubusercontent.com/ukparliament/"
-                 "uk-general-elections/main/db/data/download.csv")
 REF_DIR = Path("data/reference")
 MANUAL = REF_DIR / "manual_names.csv"
 HH_MATCHES = REF_DIR / "historic_hansard_matches.csv"  # written by resolve_names.py

@@ -32,6 +32,9 @@ from pathlib import Path
 
 BASE = "https://www.theyworkforyou.com/pwdata/scrapedxml/debates/"
 PEOPLE_URL = "https://raw.githubusercontent.com/mysociety/parlparse/master/members/people.json"
+# Pin a mirror of Parliament's historical election results for reproducible enrichment.
+ELECTIONS_URL = ("https://raw.githubusercontent.com/uk-gov-mirror/ukparliament.uk-general-elections/"
+                 "88ba8dd43c3fee604734fc36ac4c7c0c6c7877a5/db/data/download.csv")
 OUT_DIR = Path("data/pmqs")
 STANDIN_DIR = Path("data/standins")
 REPORT_DIR = Path("data/reports")
