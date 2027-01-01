@@ -45,14 +45,24 @@ jobs:
         run: python -u scripts/extract_pmqs.py ${{ github.event.inputs.start_year }} ${{ github.event.inputs.end_year }} ${{ github.event.inputs.force == 'true' && '--force' || '' }}
 
       - name: Attach names and parties before 1997
+        id: historical
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.start_year != '' && inputs.start_year <= 1997 }}
         run: python -u scripts/enrich_parties.py
+
+      # enrich_parties.py already runs these after resolving historical IDs.
+      - name: Add gender and session context
+        if: steps.historical.outcome == 'skipped'
+        run: |
+          python -u scripts/add_gender.py
+          python -u scripts/add_context.py
 
       - name: Compare with the previous data
         if: always()
         run: python -u scripts/compare_rebuild.py /tmp/old_pmqs "${{ github.event.inputs.start_year }}-${{ github.event.inputs.end_year }}"
 
       - name: Commit new data
-        if: always()   # save finished years even if a later one fails
+        # Save completed years only if any historical rebuild was enriched.
+        if: ${{ !cancelled() && steps.historical.outcome != 'failure' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
